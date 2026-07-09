@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DZSpy — رادار المنتجات الرابحة للتجارة الإلكترونية الجزائرية</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">DZ</div>
+      <div>
+        <div class="brand-name">DZSpy</div>
+        <div class="brand-tag">رادار المنتجات الرابحة</div>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="dashboard">لوحة التحكم</button>
+      <button class="tab-btn" data-tab="products">المنتجات</button>
+      <button class="tab-btn" data-tab="store">تحليل متجر</button>
+      <button class="tab-btn" data-tab="ads">إعلانات المنافسين</button>
+      <button class="tab-btn" data-tab="calculator">حاسبة الربح</button>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ===== Dashboard / Hero ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dot"></span> يعمل الآن — نسخة محلية</div>
+      <h1>اكتشف المنتج <span>الرابح</span> القادم<br>قبل ما يوصله الكل</h1>
+      <p>منصة جزائرية لرصد المنتجات الرائجة، تحليل متاجر المنافسين بالكامل، وحساب هامش الربح الحقيقي بعد التوصيل والإرجاع — بالدينار الجزائري.</p>
+      <div class="stat-row" id="statRow">
+        <div class="stat-chip"><b id="statProducts">0</b><span>منتج محفوظ</span></div>
+        <div class="stat-chip"><b id="statAds">0</b><span>إعلان مرصود</span></div>
+        <div class="stat-chip"><b id="statStores">0</b><span>متجر محلَّل</span></div>
+      </div>
+    </div>
+    <div class="radar-wrap">
+      <div class="radar-disc">
+        <div class="radar-sweep"></div>
+        <div class="radar-blip" style="top:30%;left:60%;"></div>
+        <div class="radar-blip" style="top:65%;left:40%;"></div>
+        <div class="radar-blip" style="top:45%;left:75%;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TAB: Dashboard ===== -->
+  <section class="section tab-panel" data-panel="dashboard">
+    <div class="card">
+      <h2 class="section-title">أفضل المنتجات حسب درجة الترند</h2>
+      <p class="section-sub">مرتّبة تلقائياً بناءً على عدد الإعلانات، مستوى الطلب، هامش الربح، ومستوى المنافسة.</p>
+      <div class="product-list" id="topProductsList"><div class="empty">جارِ التحميل...</div></div>
+    </div>
+  </section>
+
+  <!-- ===== TAB: Products ===== -->
+  <section class="section tab-panel" data-panel="products" style="display:none;">
+    <div class="card">
+      <h2 class="section-title">إضافة منتج جديد</h2>
+      <p class="section-sub">أدخل المنتج يدوياً لتتبعه ومقارنته مع بقية المنتجات.</p>
+      <form id="productForm">
+        <div class="grid-3">
+          <div class="field"><label>اسم المنتج</label><input type="text" id="p_name" required placeholder="مثال: سماعة بلوتوث مقاومة للماء"></div>
+          <div class="field"><label>رابط الصورة (اختياري)</label><input type="url" id="p_image" placeholder="https://..."></div>
+          <div class="field"><label>رابط المصدر (اختياري)</label><input type="url" id="p_source" placeholder="https://..."></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>سعر التكلفة (دج)</label><input type="number" id="p_cost" min="0" value="0"></div>
+          <div class="field"><label>سعر البيع (دج)</label><input type="number" id="p_sell" min="0" value="0"></div>
+          <div class="field"><label>عدد الإعلانات المرصودة له</label><input type="number" id="p_ads" min="0" value="0"></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>مستوى الطلب (1 إلى 10)</label><input type="number" id="p_demand" min="1" max="10" value="5"></div>
+          <div class="field"><label>مستوى المنافسة (1 إلى 10)</label><input type="number" id="p_comp" min="1" max="10" value="5"></div>
+          <div class="field"><label>ملاحظات</label><input type="text" id="p_notes" placeholder="اختياري"></div>
+        </div>
+        <button type="submit" class="btn">إضافة المنتج</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">كل المنتجات</h2>
+      <div class="product-list" id="allProductsList"><div class="empty">لا توجد منتجات بعد</div></div>
+    </div>
+  </section>
+
+  <!-- ===== TAB: Store analyzer ===== -->
+  <section class="section tab-panel" data-panel="store" style="display:none;">
+    <div class="card">
+      <h2 class="section-title">تحليل متجر منافس بالكامل</h2>
+      <p class="section-sub">اختر طريقة التحليل المناسبة لمنصة المتجر المستهدف.</p>
+      <div class="hint">
+        🛍️ <b>Shopify:</b> "كل المنتجات" أو "الأكثر مبيعاً فعلياً" (عبر ميزة Shopify الرسمية sort_by=best-selling)<br>
+        🧩 <b>WooCommerce / YouCan / منصات أخرى:</b> عبر قراءة sitemap.xml العمومي (نفس الطريقة التي تستخدمها Google للفهرسة)
+      </div>
+      <form id="storeForm" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <input type="url" id="storeUrl" placeholder="مثال: mystore.myshopify.com أو https://mystore.com" style="flex:1;min-width:240px;" required>
+      </form>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn" id="btnAnalyzeAll" type="button">📦 كل منتجات Shopify</button>
+        <button class="btn secondary" id="btnAnalyzeBestSellers" type="button">🔥 الأكثر مبيعاً (Shopify)</button>
+        <button class="btn ghost" id="btnAnalyzeSitemap" type="button">🧩 تحليل عبر Sitemap (WooCommerce/YouCan)</button>
+      </div>
+    </div>
+    <div class="card" id="storeResultsCard" style="display:none;">
+      <h2 class="section-title">نتائج التحليل</h2>
+      <p class="section-sub" id="storeResultsSub"></p>
+      <div style="overflow-x:auto;">
+        <table class="results-table" id="storeResultsTable"></table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">المتاجر المتابَعة تلقائياً 🔔</h2>
+      <p class="section-sub">هذه المتاجر يفحصها السيرفر كل 6 ساعات بمفرده، وأي منتج جديد يضيفه المنافس يظهر تلقائياً في قائمة "المنتجات" بعلامة 🆕 — بدون أي تدخل منك.</p>
+      <div class="product-list" id="trackedStoresList"><div class="empty">لا توجد متاجر متابَعة بعد — حلّل متجراً فوق ثم فعّل تتبعه</div></div>
+    </div>
+  </section>
+
+  <!-- ===== TAB: Ads ===== -->
+  <section class="section tab-panel" data-panel="ads" style="display:none;">
+    <div class="card">
+      <h2 class="section-title">حفظ إعلان أو منتج رائج من المنصات الاجتماعية</h2>
+      <p class="section-sub">فيسبوك وتيك توك لا يسمحان بالسحب الآلي لبياناتهما — افتح البحث ثم الصق المعلومات هنا لتتبعها.</p>
+      <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+        <input type="text" id="adSearchQuery" placeholder="اكتب اسم المنتج أو كلمة مفتاحية..." style="flex:1;min-width:220px;">
+        <button class="btn secondary" id="openFbAdsBtn" type="button">🔍 مكتبة إعلانات فيسبوك</button>
+        <button class="btn secondary" id="openTiktokBtn" type="button">🎵 TikTok Creative Center</button>
+        <button class="btn ghost" id="openTrendsBtn" type="button">📈 Google Trends (الجزائر)</button>
+      </div>
+      <form id="adForm">
+        <div class="field">
+          <label>المنصة</label>
+          <select id="a_platform">
+            <option value="facebook">فيسبوك</option>
+            <option value="tiktok">تيك توك</option>
+          </select>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>اسم المنتج</label><input type="text" id="a_product" placeholder="اسم المنتج المُعلَن عنه"></div>
+          <div class="field"><label>اسم الصفحة/الحساب</label><input type="text" id="a_page" placeholder="مثال: Boutique DZ"></div>
+          <div class="field"><label>رابط الإعلان/الفيديو</label><input type="url" id="a_url" placeholder="رابط من المنصة"></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>الانتشار التقديري</label><input type="text" id="a_reach" placeholder="مثال: 10K - 50K"></div>
+          <div class="field"><label>تاريخ بداية الإعلان</label><input type="text" id="a_date" placeholder="مثال: 2026-05-01"></div>
+          <div class="field"><label>ملاحظات</label><input type="text" id="a_notes" placeholder="اختياري"></div>
+        </div>
+        <button type="submit" class="btn">حفظ الإعلان</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2 class="section-title">الإعلانات المحفوظة</h2>
+      <div class="product-list" id="adsList"><div class="empty">لا توجد إعلانات محفوظة بعد</div></div>
+    </div>
+  </section>
+
+  <!-- ===== TAB: Calculator ===== -->
+  <section class="section tab-panel" data-panel="calculator" style="display:none;">
+    <div class="grid-2">
+      <div class="card">
+        <h2 class="section-title">حاسبة الربح الصافي</h2>
+        <p class="section-sub">تحسب الربح الحقيقي بعد خصم التوصيل ونسبة الإرجاع — خاصة بالدفع عند الاستلام.</p>
+        <div class="field"><label>سعر التكلفة (دج)</label><input type="number" id="c_cost" value="1500"></div>
+        <div class="field"><label>سعر البيع (دج)</label><input type="number" id="c_sell" value="3500"></div>
+        <div class="field"><label>الولاية</label><select id="c_wilaya"></select></div>
+        <div class="field"><label>نوع التوصيل</label>
+          <select id="c_delivery">
+            <option value="home">توصيل للمنزل</option>
+            <option value="office">توصيل للمكتب/الوكالة</option>
+          </select>
+        </div>
+        <div class="field"><label>نسبة الإرجاع المتوقعة (%)</label><input type="number" id="c_return" value="15" min="0" max="100"></div>
+        <div class="field"><label>تكاليف أخرى لكل طلبية (دج)</label><input type="number" id="c_other" value="0"></div>
+        <button class="btn" id="calcBtn" type="button">احسب الربح</button>
+      </div>
+      <div class="card">
+        <h2 class="section-title">النتيجة</h2>
+        <div id="calcResult" class="empty">أدخل البيانات واضغط "احسب الربح"</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">تعرفة التوصيل حسب الولاية</h2>
+      <p class="section-sub">قيم افتراضية تقريبية — عدّلها حسب أسعار شركة التوصيل التي تتعامل معها (يالدين، ZR إكسبرس، بريد الجزائر...).</p>
+      <div style="overflow-x:auto;max-height:340px;overflow-y:auto;">
+        <table class="results-table" id="wilayaTable"></table>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>DZSpy © 2026 — أداة محلية للاستخدام الشخصي، جميع البيانات مخزّنة على جهازك فقط.</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
